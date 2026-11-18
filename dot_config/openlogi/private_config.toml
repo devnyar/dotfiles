@@ -131,7 +131,7 @@ sidetone = false
 
 [devices."serial:2635za8d51p8".bindings.GestureButton]
 Up = { RunShellCommand = "omarchy-shell shell toggle omarchy.clipboard" }
-Down = "None"
+Down = { RunShellCommand = "omarchy-capture-qr" }
 Click = { RunShellCommand = "omarchy-capture-screenshot" }
 
 [devices."serial:2635za8d51p8".action_ring]
