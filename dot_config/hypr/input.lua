@@ -3,9 +3,11 @@
 
 hl.config({
   input = {
-    -- Switch between US and Burmese (Unicode) with Left Alt + Right Alt.
-    kb_layout = "us,mm",
-    kb_options = "compose:caps,grp:alts_toggle",
+    -- Burmese lives in Fcitx5 (keyboard-mm), switched with SUPER + I.
+    -- Keep it out of kb_layout: a second xkb layout adds a dead step to the
+    -- SUPER + I cycle, so reaching Burmese would take two presses.
+    kb_layout = "us",
+    kb_options = "compose:caps",
 
     -- Change speed of keyboard repeat.
     repeat_rate = 40,
