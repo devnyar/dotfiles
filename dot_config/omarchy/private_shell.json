@@ -3,10 +3,44 @@
     "layout": {
       "center": [
         {
-          "id": "omarchy.clock",
-          "format": "ddd d MMM h:mm AP",
+          "format": "dddd h:mm:ss AP",
           "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "cities": [
+            {
+              "name": "Bangkok",
+              "zone": "Asia/Bangkok"
+            },
+            {
+              "name": "London",
+              "zone": "Europe/London"
+            },
+            {
+              "name": "Dubai",
+              "zone": "Asia/Dubai"
+            }
+          ],
+          "hour24": true,
+          "id": "omarchy.elsewhen"
+        },
+        {
+          "id": "omarchy.weather"
+        },
+        {
+          "id": "omarchy.system-update"
+        },
+        {
+          "id": "io.github.denonmaryland.theme-studio"
         }
       ],
       "left": [
@@ -22,9 +56,6 @@
           "id": "omarchy.tray"
         },
         {
-          "id": "omarchy.keyboard-layout"
-        },
-        {
           "id": "omarchy.tailscale"
         },
         {
@@ -37,6 +68,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
@@ -46,44 +80,13 @@
           "id": "omarchy.power"
         }
       ],
-      "centerBegin": [
-        {
-          "id": "omarchy.indicators"
-        }
-      ],
-      "centerEnd": [
-        {
-          "id": "omarchy.elsewhen",
-          "cities": [
-            {
-              "name": "Bangkok",
-              "zone": "Asia/Bangkok"
-            },
-            {
-              "name": "London",
-              "zone": "Europe/London"
-            },
-            {
-              "name": "Dubai",
-              "zone": "Asia/Dubai"
-            }
-          ],
-          "hour24": true
-        },
-        {
-          "id": "omarchy.weather"
-        },
-        {
-          "id": "omarchy.system-update"
-        },
-        {
-          "id": "io.github.denonmaryland.theme-studio"
-        }
-      ],
       "tray": []
     },
     "position": "top",
     "transparent": true
+  },
+  "dock": {
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,

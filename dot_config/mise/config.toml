@@ -1,2 +1,6 @@
 
 [settings.upgrade]
+
+[tools]
+navi = "latest"
+node = "26.14.0"

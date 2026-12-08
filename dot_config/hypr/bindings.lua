@@ -47,6 +47,11 @@ o.bind("SUPER + SHIFT + A", "Move to game", hl.dsp.window.move({ workspace = "sp
 hl.unbind("SUPER + W")
 o.bind("SUPER + W", "Close window", scripts .. "/close-window.sh")
 
+-- SUPER+ALT+W: force kill the focused window's process (SIGKILL), for apps
+-- that ignore SUPER+W. SUPER+SHIFT+W stays Typora.
+o.bind("SUPER + ALT + W", "Force kill window",
+  [[pid=$(hyprctl activewindow -j | jq -r '.pid // empty'); [ "${pid:-0}" -gt 1 ] && kill -9 "$pid"]])
+
 -- SHIFT+PRINT: select an area, OCR it (Thai + English) and translate to English.
 o.bind("SHIFT + PRINT", "Translate screen area", scripts .. "/screen-translate.sh")
 
@@ -87,6 +92,6 @@ o.bind("ALT + XF86MonBrightnessDown", "Brightness down precise", ddc .. " 1%-", 
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
