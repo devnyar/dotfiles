@@ -11,12 +11,39 @@ If you EVER include ANY attribution, AI references, tool signatures, or take cre
 Merge feature branches into `main` as one squashed commit (`git merge --squash` or GitHub
 "Squash and merge"), never by fast-forward or a merge that keeps every intermediate commit.
 
+## Test machines: GEN2 = GEN2PLUS
+
+GEN2 and GEN2PLUS are the same machine for every build, test, sweep, check and acceptance. A check
+done on either one counts wherever a ticket or criterion says "GEN2" or "GEN2PLUS". Never point out
+which of the two was used, never treat it as a caveat or a difference, and never give it as a reason
+results might differ. Never bring it up.
+
 ## Android build & run permission
 
 You can use the `gradlew` (Gradle wrapper), `android` CLI, and `adb` commands to do any
 necessary actions related to my Android projects — build, install, run, deploy, screenshot,
 layout/UI inspection, device input/control, SDK tasks, etc. I grant you standing permission
-to run those commands. Never ask me for permission for them again.
+to run those commands. Never ask me for permission for them again. This overrides any project
+CLAUDE.md line that says not to build or install unless asked. But don't force-stop/relaunch the
+app or tap through the UI just to verify while I'm testing on the machine; build, install, then
+tell me what to check.
+
+## adb machines — one per session, claim it first
+
+Several machines are connected over adb and each session works on its own one. Before the first
+command that touches a machine (`adb`, `gradlew install…`, `android` CLI device actions):
+
+- Claim a machine with `adb-claim <serial|name|prefix>`. If I named a machine, claim that one.
+  If I didn't, run `adb-claim --list` and claim any free machine yourself, without asking.
+- If the claim is refused because another session holds the machine, tell me and stop. Use
+  `adb-claim --force` only when I say so.
+- Target only the claimed machine: always `adb -s <serial>`, and `ANDROID_SERIAL=<serial>` in
+  front of `gradlew` and other tools that pick a device on their own. Never run a bare `adb`
+  device command, and never touch a machine another session holds.
+- `adb-claim` with no arguments prints this session's machine. Check it again after a long break
+  or a context summary instead of trusting memory.
+- Run `adb-claim --release` when you finish working on the machine, when I say it is free, or
+  when I move the session to another one.
 
 ## Web tech stacks (Node, Python, …) — Docker only
 
@@ -52,13 +79,26 @@ below it is a problem I have hit repeatedly.
 - Keep an open editor or selected row visible across a page change, reset to page 1 when a filter
   or toggle changes the list, and keep filters and toggles working together with the paging.
 
-## Dokploy (homelab, CT 122 on b5a-pro)
 
-Dokploy UI: https://dokploy.banyar.app (LAN API: `http://192.168.10.122:3000/api`).
-The API key lives in `~/.claude/secrets/dokploy.env` (mode 600) — never paste it into files,
-commits or chat output. Load it and call the API with the `x-api-key` header:
 
-```bash
-set -a; . ~/.claude/secrets/dokploy.env; set +a
-curl -s -H "x-api-key: $DOKPLOY_API_KEY" "$DOKPLOY_URL/api/project.all"
-```
+
+
+
+
+<!-- pe-skills:start (managed by product-engineer-skills/install.sh) -->
+## Working as product engineers
+
+Our team works as product engineers with a PM (see `~/.config/reezlive-pe/config`). Rules are in the
+rlos-spec repo: `plans/product-playbook.md`, `plans/product-engineer-guide.md` and `plans/templates/`.
+
+- No ticket yet → create tickets with the `pe-define` skill: triage, evidence, story, split, DoneWhen,
+  then Aligning → Ready.
+- Start a working session with `pe-start`: one ticket and one kind of work. Begin from the seller and
+  the pain, state the goal as a result, and play the plan back before coding.
+- During the session, stay on the ticket. New ideas become Triage stories. A slip is marked 🟡 at once,
+  with options.
+- End with `pe-wrap`. Draft the morning update with `pe-daily`. Check what's on your plate any time
+  with `pe-status`. Write stories, acceptance, release plans, trade-off messages and other docs with
+  `pe-template`.
+- Never decide priorities between outcomes. That's the PM's call: draft a trade-off message instead.
+<!-- pe-skills:end -->
