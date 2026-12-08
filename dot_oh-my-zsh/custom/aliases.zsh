@@ -34,6 +34,7 @@ alias ota="cd /media/wd-4tb-1/rlos-workspace/ota/"
 
 # app
 alias rp="cd ~/Work/rlapp-platform/"
+alias rw="cd ~/rlapp-workspace/"
 alias rais="cd ~/Work/rlapp-aistudio/"
 alias ragw="cd ~/Work/rlai-gateway"
 
