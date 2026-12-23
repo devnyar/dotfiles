@@ -129,15 +129,21 @@ onboard_profiles = false
 button_spy = false
 sidetone = false
 
+[devices."serial:2635za8d51p8".bindings.DpiToggle ]
+RunShellCommand = "scrcpy-pick"
+
 [devices."serial:2635za8d51p8".bindings.GestureButton]
-Up = { RunShellCommand = "omarchy-shell shell toggle omarchy.clipboard" }
-Down = { RunShellCommand = "omarchy-capture-qr" }
-Click = { RunShellCommand = "omarchy-capture-screenshot" }
+
+[devices."serial:2635za8d51p8".bindings.GestureButton.Up ]
+RunShellCommand = "omarchy-shell shell toggle omarchy.clipboard"
 
 [devices."serial:2635za8d51p8".action_ring]
 enabled = true
 haptics = true
 size = "medium"
+
+[devices."serial:2635za8d51p8".bindings.GestureButton.Down ]
+RunShellCommand = "omarchy-capture-qr"
 
 [devices."serial:2635za8d51p8".action_ring.per_app.jetbrains-studio.slots.Top]
 icon = "Save"
@@ -150,6 +156,9 @@ label = "Generate APK"
 [devices."serial:2635za8d51p8".action_ring.per_app.jetbrains-studio.slots.Right]
 icon = "Play"
 label = "Run app"
+
+[devices."serial:2635za8d51p8".bindings.GestureButton.Click ]
+RunShellCommand = "omarchy-capture-screenshot"
 
 [devices."serial:2635za8d51p8".bindings.GestureButton.Left ]
 RunShellCommand = "openlogi-gesture-switch prev"
@@ -311,4 +320,8 @@ RunShellCommand = "openlogi-ring-clipboard copy"
 
 [devices."serial:2635za8d51p8".bindings]
 HapticPanel = "ShowActionsRing"
-DpiToggle = { RunShellCommand = "scrcpy-pick" }
+
+[devices."serial:2635za8d51p8".smartshift]
+mode = "ratchet"
+auto_disengage = 10
+tunable_torque = 75

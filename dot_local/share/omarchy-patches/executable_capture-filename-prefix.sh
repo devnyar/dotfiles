@@ -1,9 +1,9 @@
 #!/bin/bash
-# Make the capture filename prefixes configurable so screenshots can be named
-# "ss_<timestamp>.png" instead of the hardcoded "screenshot-<timestamp>.png".
+# Make the capture filename prefixes configurable so recordings can be named
+# "sr_<timestamp>.mp4" instead of the hardcoded "screenrecording-<timestamp>.mp4".
 #
 # Upstream hardcodes the prefix in the filename, so the only knob is the output
-# directory. This rewrites the two filename lines to honour
+# directory. This rewrites the filename lines to honour
 # OMARCHY_SCREENSHOT_PREFIX / OMARCHY_SCREENRECORD_PREFIX, defaulting to the
 # stock names when unset (so unpatched behaviour is preserved).
 #
@@ -18,26 +18,15 @@ SHOT="${OMARCHY_SCREENSHOT_BIN:-/usr/bin/omarchy-capture-screenshot}"
 REC="${OMARCHY_SCREENRECORD_BIN:-/usr/bin/omarchy-capture-screenrecording}"
 MARKER="omarchy-patch:capture-filename-prefix"
 
-[[ -f $SHOT ]] || { echo "not found: $SHOT" >&2; exit 1; }
-[[ -f $REC ]] || { echo "not found: $REC" >&2; exit 1; }
-
-if grep -q "$MARKER" "$SHOT" && grep -q "$MARKER" "$REC"; then
-  echo "capture filename-prefix patch already applied"
-  exit 0
-fi
-
-SUDO=()
-[[ -w $SHOT && -w $REC ]] || SUDO=(sudo)
-
 patch_file() {
-  local file=$1 old=$2 new=$3 tmp
-  grep -q "$MARKER" "$file" && return 0
+  local file=$1 old=$2 new=$3 patched sudo=()
+  [[ -f $file ]] || { echo "not found: $file" >&2; return 1; }
+  grep -q "$MARKER" "$file" && { echo "already patched: $file"; return 0; }
   grep -qF "$old" "$file" || { echo "pattern not found in $file: $old" >&2; return 1; }
 
-  tmp=$(mktemp)
   # Literal (non-regex) replacement of the first matching line, with a marker
   # comment above it so re-runs are no-ops.
-  awk -v old="$old" -v new="$new" -v marker="# $MARKER" '
+  patched=$(awk -v old="$old" -v new="$new" -v marker="# $MARKER" '
     !done && (at = index($0, old)) {
       match($0, /^[[:space:]]*/)
       print substr($0, 1, RLENGTH) marker
@@ -45,19 +34,33 @@ patch_file() {
       done = 1
     }
     { print }
-  ' "$file" >"$tmp"
+  ' "$file") || return 1
 
-  "${SUDO[@]}" cp "$tmp" "$file"
-  "${SUDO[@]}" chmod 755 "$file"
-  rm -f "$tmp"
+  # Never install a script that doesn't parse.
+  bash -n <<<"$patched" || { echo "patched script is invalid: $file" >&2; return 1; }
+
+  # tee writes in place, so the file keeps its owner and mode.
+  [[ -w $file ]] || sudo=(sudo)
+  printf '%s\n' "$patched" | "${sudo[@]}" tee "$file" >/dev/null || return 1
+  echo "patched: $file"
 }
 
-patch_file "$SHOT" \
-  'FILENAME="screenshot-$(date' \
-  'FILENAME="${OMARCHY_SCREENSHOT_PREFIX:-screenshot-}$(date'
+# The two files are patched independently: an upstream rewrite of one must not
+# stop the other from being patched.
+failed=0
 
 patch_file "$REC" \
   'local filename="$OUTPUT_DIR/screenrecording-$(date' \
-  'local filename="$OUTPUT_DIR/${OMARCHY_SCREENRECORD_PREFIX:-screenrecording-}$(date'
+  'local filename="$OUTPUT_DIR/${OMARCHY_SCREENRECORD_PREFIX:-screenrecording-}$(date' || failed=1
 
-echo "capture filename-prefix patch applied"
+# Newer Omarchy hands screenshots to Omasnap, which names the file itself, so
+# the wrapper has no filename line to patch.
+if grep -q 'exec omasnap' "$SHOT"; then
+  echo "skipped: $SHOT (Omasnap names the file)"
+else
+  patch_file "$SHOT" \
+    'FILENAME="screenshot-$(date' \
+    'FILENAME="${OMARCHY_SCREENSHOT_PREFIX:-screenshot-}$(date' || failed=1
+fi
+
+exit "$failed"

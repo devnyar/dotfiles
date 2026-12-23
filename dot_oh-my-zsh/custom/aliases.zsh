@@ -17,10 +17,8 @@ alias ru="rkut uf update.img"
 # Claude code (overrides omarchy's c='opencode --auto'; cc shadows the C
 # compiler only in interactive shells — builds/scripts still get /usr/bin/cc)
 alias c="claude"
-alias cc="claude"
-alias oc="opencode"
+alias cc="claude --continue"
 alias cr="claude --resume "
-alias cu="mise upgrade claude"
 
 # general
 alias tree="tree -h"
@@ -28,15 +26,16 @@ alias cze="chezmoi edit --apply "
 
 # rlos rom
 alias rlos="cd ~/rlos-workspace/"
-alias rr="cd ~/Work/rlos-rom/"
+alias rr="cd ~/rlos-workspace/rlos-rom/"
 alias bota="cd ~/rlos-workspace/ota/"
 alias ota="cd /media/wd-4tb-1/rlos-workspace/ota/"
 
 # app
-alias rp="cd ~/Work/rlapp-platform/"
+alias rp="cd ~/rlapp-workspace/rlapp-platform/"
+alias rpb="cd ~/rlapp-workspace/rlapp-platform-wt-beauty/"
 alias rw="cd ~/rlapp-workspace/"
-alias rais="cd ~/Work/rlapp-aistudio/"
-alias ragw="cd ~/Work/rlai-gateway"
+alias rais="cd ~/rlapp-workspace/rlapp-aistudio/"
+alias ragw="cd ~/rlapi-backend/rlai-gateway"
 
 # tailscale
 # thome = profile 3d7a (banyarnaing123@gmail.com), twork = profile fa4f (reezlive.com)

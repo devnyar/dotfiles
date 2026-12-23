@@ -102,3 +102,36 @@ rlos-spec repo: `plans/product-playbook.md`, `plans/product-engineer-guide.md` a
   `pe-template`.
 - Never decide priorities between outcomes. That's the PM's call: draft a trade-off message instead.
 <!-- pe-skills:end -->
+
+## Live machines
+
+- Before a command that changes a machine (install, reboot, force-stop, `am start`, taps), check whether it is
+  streaming live. The `~/.claude/hooks/adb-guard.sh` hook checks this and asks me; never work around its ask or deny.
+- On a live machine, use only passive reads (`/proc`, `/sys`, logcat). Never run `dumpsys media.camera` on any machine.
+
+## Scope
+
+- When I ask you to update one doc or Artifact, change only that one. Tickets, plan files, calendar and memory
+  change only when I ask, or when a step of a pe-* skill calls for it.
+- When writing a ticket and the audience (backend, mobile/DMS, PM) isn't clear, ask.
+
+## Evidence and claims
+
+- Before stating a diagnosis, re-check the raw logs and quote exact counts, timestamps and file paths.
+- Mark each conclusion as confirmed, likely or unverified.
+- After bulk writes (Notion, DoneWhen), re-read a sample of what was written before reporting success.
+- Before `check_criterion`, list the criteria with their indexes and confirm the index, so existing evidence is
+  never overwritten.
+
+## Shell (zsh)
+
+- The Bash tool runs zsh: variables don't word-split (use `${=var}`, arrays, or `xargs`), an unmatched glob is an
+  error ("no matches found"), `ls` is aliased to eza (use `command ls`), and a function can't share a name with an alias.
+- Never run interactive tools that wait for input (yay, pacman without `--noconfirm`, sudo prompts). Pass
+  non-interactive flags, or give me the command to run with `!`.
+- Passwordless sudo expires, so batch everything that needs sudo together.
+
+## Git worktrees and releases
+
+- Create worktrees as siblings of the repo (`../<repo>-<suffix>`), never inside the main checkout.
+- Release branches are `release/X.Y.Z`. Confirm the target version with me before tagging.
